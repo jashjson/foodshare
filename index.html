@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" class="light-mode">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus FoodShare Hub</title>
+    <!-- Fonts and Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="logo">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h1>FoodShare Hub</h1>
+        </div>
+        <div class="header-controls">
+            <button id="dashboard-btn" class="header-btn" aria-label="Open Dashboard">
+                <i class="fas fa-user-circle"></i>
+                <span>Dashboard</span>
+            </button>
+            <button id="theme-toggle-btn" class="header-btn" aria-label="Toggle Theme">
+                <i class="fas fa-sun"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="page-container">
+        <!-- Sidebar for Actions and Information -->
+        <aside class="sidebar">
+            <button id="share-food-btn" class="action-btn">
+                <i class="fas fa-plus"></i> Share Food
+            </button>
+
+            <div class="widget" id="leaderboard-widget">
+                <h3><i class="fas fa-trophy"></i> Top Sharers</h3>
+                <ol id="leaderboard-list"></ol>
+            </div>
+            
+            <div class="widget" id="alerts-widget">
+                <h3><i class="fas fa-bell"></i> Keyword Alerts</h3>
+                <div class="input-group">
+                    <input type="text" id="alert-keyword-input" placeholder="e.g., pizza, vegan...">
+                    <button id="add-alert-btn">+</button>
+                </div>
+                <ul id="alert-list"></ul>
+            </div>
+        </aside>
+
+        <!-- Main content for Food Listings -->
+        <main class="main-content">
+            <div class="filter-bar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search for food...">
+                </div>
+                <select id="sort-select" aria-label="Sort listings">
+                    <option value="newest">Newest First</option>
+                    <option value="expiring">Expiring Soon</option>
+                </select>
+            </div>
+            <div id="food-listings-grid" class="listings-grid">
+                <!-- Food listing cards will be dynamically inserted here by JavaScript -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Container for all modals -->
+    <div id="modal-container"></div>
+
+    <!-- Container for toast notifications -->
+    <div id="toast-container"></div>
+
+    <!-- Main Application Script -->
+    <script src="script.js"></script>
+
+</body>
+</html>
