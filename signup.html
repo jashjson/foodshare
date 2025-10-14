@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | FoodShare Hub</title>
+
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+
+    <!-- Internal CSS (Consistent with login.html) -->
+    <style>
+        /* --- CSS VARIABLES & GLOBAL STYLES --- */
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+            --background-color: #f4f7f6;
+            --form-background: #ffffff;
+            --text-color: #333;
+            --muted-text-color: #777;
+            --border-color: #e0e0e0;
+            --error-color: #d93025;
+            --font-family: 'Poppins', sans-serif;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Basic reset and body styling */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--background-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- MAIN SIGNUP CONTAINER --- */
+        .signup-container {
+            display: flex;
+            width: 100%;
+            max-width: 900px;
+            min-height: 600px;
+            background-color: var(--form-background);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden; /* Important for keeping child corners rounded */
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        /* --- HERO/BRANDING PANEL (LEFT) --- */
+        .signup-hero {
+            flex: 1;
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color)); /* Reversed gradient for variety */
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .hero-content .hero-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* --- FORM PANEL (RIGHT) --- */
+        .signup-form-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+        }
+
+        .form-content {
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .form-content h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: var(--text-color);
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted-text-color);
+            transition: color 0.3s;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 2.5rem; /* Left padding for icon */
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-family: var(--font-family);
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.15);
+        }
+
+        .input-group input:focus ~ i {
+            color: var(--primary-color);
+        }
+
+        .btn-signup {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-signup:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-signup:active {
+            transform: translateY(0);
+        }
+
+        /* --- Error & Redirect Styles --- */
+        .error-message {
+            color: var(--error-color);
+            text-align: center;
+            min-height: 1.2em;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .redirect-link {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--muted-text-color);
+        }
+
+        .redirect-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .redirect-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- ANIMATIONS & RESPONSIVENESS --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .signup-container {
+                flex-direction: column;
+                max-width: 95%;
+                min-height: auto;
+                margin: 2rem 0;
+            }
+            .signup-hero {
+                display: none; 
+            }
+            .signup-form-wrapper {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="signup-container">
+        <!-- Hero/Branding Panel (Left Side) -->
+        <div class="signup-hero">
+            <div class="hero-content">
+                <i class="fas fa-user-plus hero-icon"></i>
+                <h1>Join the Community</h1>
+                <p>Create your account to start sharing food, reducing waste, and making a difference on campus.</p>
+            </div>
+        </div>
+
+        <!-- Form Panel (Right Side) -->
+        <div class="signup-form-wrapper">
+            <div class="form-content">
+                <h2>Create Account</h2>
+                <form id="signup-form">
+                    <div class="input-group">
+                        <input type="text" id="username" placeholder="Username" required>
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="email" placeholder="Email Address" required>
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="password" placeholder="Password" required>
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <button type="submit" class="btn-signup">Sign Up</button>
+                    <p id="error-message" class="error-message"></p>
+                </form>
+                <div class="redirect-link">
+                    <p>Already have an account? <a href="login.html">Log In</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Wait for the DOM to be fully loaded before attaching event listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            const signupForm = document.getElementById('signup-form');
+            const usernameInput = document.getElementById('username');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const errorMessage = document.getElementById('error-message');
+
+            signupForm.addEventListener('submit', function(event) {
+                event.preventDefault(); // Prevent the form from actually submitting to a server
+
+                // Clear any previous errors
+                errorMessage.textContent = '';
+                
+                // Get the trimmed values from the form fields
+                const username = usernameInput.value.trim();
+                const email = emailInput.value.trim();
+                const password = passwordInput.value.trim();
+
+                // Simple validation to ensure all fields are filled
+                if (!username || !email || !password) {
+                    errorMessage.textContent = 'Please fill out all fields.';
+                    return; // Stop the function if validation fails
+                }
+
+                // Create a user object to store
+                const user = {
+                    username: username,
+                    email: email,
+                    password: password, // IMPORTANT: In a real app, you MUST hash the password on the server.
+                };
+
+                // Store the new user object in local storage.
+                // This will overwrite any existing 'user' key.
+                // NOTE: This is for demonstration purposes only and is not secure.
+                try {
+                    localStorage.setItem('user', JSON.stringify(user));
+
+                    // Success! Redirect the user to the login page to use their new credentials.
+                    window.location.href = 'login.html';
+                } catch (error) {
+                    console.error("Could not save to local storage:", error);
+                    errorMessage.textContent = 'Could not create account. Please try again later.';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

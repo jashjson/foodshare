@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | FoodShare Hub</title>
+
+    <!-- Google Fonts & Font Awesome Icons (for modern typography and icons) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+
+    <!-- Internal CSS -->
+    <style>
+        /* --- CSS VARIABLES & GLOBAL STYLES --- */
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+            --background-color: #f4f7f6;
+            --form-background: #ffffff;
+            --text-color: #333;
+            --muted-text-color: #777;
+            --border-color: #e0e0e0;
+            --error-color: #d93025;
+            --font-family: 'Poppins', sans-serif;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Basic reset and body styling */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--background-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- MAIN LOGIN CONTAINER --- */
+        .login-container {
+            display: flex;
+            width: 100%;
+            max-width: 900px;
+            min-height: 600px;
+            background-color: var(--form-background);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden; /* Important for keeping child corners rounded */
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        /* --- HERO/BRANDING PANEL (LEFT) --- */
+        .login-hero {
+            flex: 1;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .hero-content .hero-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* --- FORM PANEL (RIGHT) --- */
+        .login-form-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+        }
+
+        .form-content {
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .form-content h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: var(--text-color);
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted-text-color);
+            transition: color 0.3s;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 2.5rem; /* Left padding for icon */
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-family: var(--font-family);
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.15);
+        }
+
+        .input-group input:focus ~ i { /* Use ~ sibling selector */
+            color: var(--primary-color);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        /* --- Error & Redirect Styles --- */
+        .error-message {
+            color: var(--error-color);
+            text-align: center;
+            min-height: 1.2em; /* Prevents layout from shifting when message appears */
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .redirect-link {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--muted-text-color);
+        }
+
+        .redirect-link a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .redirect-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- ANIMATIONS & RESPONSIVENESS --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* For smaller screens */
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+                max-width: 95%;
+                min-height: auto;
+                margin: 2rem 0;
+            }
+            .login-hero {
+                /* Hide the decorative panel on mobile to save space and focus on the form */
+                display: none; 
+            }
+            .login-form-wrapper {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <!-- Hero/Branding Panel (Left Side) -->
+        <div class="login-hero">
+            <div class="hero-content">
+                <i class="fas fa-hand-holding-heart hero-icon"></i>
+                <h1>Welcome Back</h1>
+                <p>Connecting our campus community, one meal at a time. Log in to continue sharing.</p>
+            </div>
+        </div>
+
+        <!-- Form Panel (Right Side) -->
+        <div class="login-form-wrapper">
+            <div class="form-content">
+                <h2>Member Login</h2>
+                <form id="login-form">
+                    <div class="input-group">
+                        <input type="email" id="email" placeholder="Email Address" required>
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="password" placeholder="Password" required>
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <button type="submit" class="btn-login">Log In</button>
+                    <p id="error-message" class="error-message"></p>
+                </form>
+                <div class="redirect-link">
+                    <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 
+        - The `signup.html` page would need to be created for the link to work. 
+        - The `index.html` page is where a successful login will redirect.
+    -->
+    <script>
+        // Wait for the entire page to be loaded before running the script
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('login-form');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const errorMessage = document.getElementById('error-message');
+
+            loginForm.addEventListener('submit', function(event) {
+                event.preventDefault(); // Stop the form from submitting the old-fashioned way
+
+                // Clear any previous error messages
+                errorMessage.textContent = '';
+                
+                const email = emailInput.value.trim();
+                const password = passwordInput.value.trim();
+                
+                // --- Simple Front-End Login Validation ---
+                try {
+                    // Retrieve user data stored during signup from local storage.
+                    // NOTE: This is NOT secure for a real application. This is for demonstration only.
+                    const storedUser = JSON.parse(localStorage.getItem('user'));
+
+                    // Check if a user object was found and if the credentials match.
+                    if (storedUser && storedUser.email === email && storedUser.password === password) {
+                        // Success!
+                        // In a real application, you would create a session or store an authentication token.
+                        // Here, we simply redirect to the main application page.
+                        window.location.href = 'index.html'; 
+                    } else {
+                        // Failure - No user found or incorrect password
+                        errorMessage.textContent = 'Invalid email or password. Please try again.';
+                    }
+                } catch (error) {
+                    // This can happen if localStorage is empty or the data is not valid JSON
+                    console.error("Error reading from local storage:", error);
+                    errorMessage.textContent = 'No user account found. Please sign up.';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
